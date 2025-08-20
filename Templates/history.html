@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Ext_css.css' %}">
+    <style>
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 50px;
+            background-color:#2f0a6b ;
+            border-radius: 10px;
+            color: azure;
+            width: 500px;
+            margin-left: 570px;
+            margin-top: 100px;
+        }
+        .stats {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body style="background-color: #e4ddf0;">
+    <!-- Navbar -->
+    <div class="topnav"> 
+        <img src="{% static 'Photos/DOORWORK.jpg' %}" width="230px" height="70px">
+        <a href="{% url 'home' %}" class="active">Home</a>
+        <a href="{% url 'category' %}">Category</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+        <a href="{% url 'cnt' %}">Contact Us</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" style="float: right; text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-right: 20px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid white; box-shadow: 2px 2px 10px rgba(0,0,0,0.1);">
+                        <img src="{% if user.customer.profile_picture %}{{ user.customer.profile_picture.url }}{% else %}{% static 'Photos/profile_default.webp' %}{% endif %}" 
+                        alt="Profile" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                    </div>
+                </div>
+            </a>
+            <a href="{% url 'logout' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">Logout</a>
+        {% else %}
+            <a href="{% url 'register' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">Sign Up</a>
+            <a href="{% url 'login' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">Login</a>
+        {% endif %}
+    </div>
+
+    <div class="content-container">
+        <h2>Booking History</h2>
+
+        {% if user_type == "customer" %}
+            <div class="stats">
+                <p>Total Bookings: {{ total_bookings }}</p>
+                <p>Total Spent: ₹{{ total_spent }}</p>
+            </div>
+        {% else %}
+            <div class="stats">
+                <p>Total Bookings: {{ total_bookings }}</p>
+                <p>Total Earnings: ₹{{ total_earned }}</p>
+            </div>
+        {% endif %}
+
+        {% if bookings %}
+            <table border="1">
+                <tr>
+                    {% if user_type == "customer" %}
+                        <th>Worker Name</th>
+                        <th>Worker Contact</th>
+                        <th>Worker City</th>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Rating</th>
+                        <th>Action</th>
+                    {% else %}
+                        <th>Customer Name</th>
+                        <th>Customer Contact</th>
+                        <th>Customer City</th>
+                        <th>Service</th>
+                        <th>Amount</th>
+                    {% endif %}
+                </tr>
+                {% for booking in bookings %}
+                <tr>
+                    {% if user_type == "customer" %}
+                        <td>{{ booking.worker.user.username }}</td>
+                        <td>{{ booking.worker.phone_number }}</td>
+                        <td>{{ booking.worker.city }}</td>
+                        <td>{{ booking.worker.field }}</td>
+                        <td>₹{{ booking.worker.fees }}</td>
+                        <td>{{ booking.rating }}</td>
+                        <td>
+                            <form action="{% url 'rate_worker' booking.id %}" method="POST">
+                                {% csrf_token %}
+                                <input type="number" name="rating" min="1" max="5" required>
+                                <button type="submit">Rate</button>
+                            </form>
+                        </td>
+                    {% else %}
+                        <td>{{ booking.customer.user.username }}</td>
+                        <td>{{ booking.customer.phone_number }}</td>
+                        <td>{{ booking.customer.city }}</td>
+                        <td>{{ booking.worker.field }}</td>
+                        <td>₹{{ booking.worker.fees }}</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No completed bookings found.</p>
+        {% endif %}
+
+        <br>
+        <a href="{% url 'home' %} " style="margin-top: 30px; color :#e4ddf0">Back to Home</a>
+    </div>
+</body>
+</html>

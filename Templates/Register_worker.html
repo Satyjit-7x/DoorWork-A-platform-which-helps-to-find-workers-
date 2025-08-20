@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+   <head>
+       <title>Login</title>
+       {% load static %}
+       <link rel="stylesheet" href="{% static 'Ext_css.css' %}">
+<!-- 
+      <style> body {
+        background: linear-gradient(to right, #6a11cb, #2575fc); /* Purple to blue gradient */
+        color: white; /* Ensures text is readable on dark backgrounds */
+
+    } -->
+       </style>
+   </head>
+
+
+
+
+   <body style="background-color:#e4ddf0 ;">
+       <div class="topnav"  > <!--This division is for navbar-->
+         
+           <img src = "{% static 'Photos/DOORWORK.jpg' %}" width="230px" height="70px">
+      
+              <a href="{% url 'home' %}" >Home </a>
+            <!-- 
+               <a href="hby.html">Top Rated</a> 
+              <a href="acvm.html">Beauty</a>
+              <a href="cnt.html">Contact Us</a>
+      -->
+              <a href="{% url 'register' %}" style="float: right; " class="active"  style="font-family: Georgia, 'Times New Roman', Times, serif;">Sign Up</a>
+              <a href="{% url 'login' %}" style="float: right; " style="font-family: Georgia, 'Times New Roman', Times, serif;">Login</a>
+              <a style="float: right; font-size: 30px; padding-top: 17px;"> | </a>
+     
+              </div>
+
+
+
+
+              <h2 style="text-align: center; color: grey;">Thank you for choosing doorWork</h2>
+
+
+
+
+              <div class="box" style="margin:auto; width: 450px;">
+
+                <form action="/add_worker/" method="post">
+                  {% csrf_token %}
+                  
+                  <h1 style="text-align: center; text-decoration: underline;">Registration for Worker</h1>
+              
+                  <label>Username:</label><br>
+                  <input type="text" name="username" style="margin: 10px 60px 20px;" required><br><br>
+              
+                  <label>Phone No:</label><br>
+                  <input type="text" name="phone_number" pattern="[0-9]{10,15}" title="Enter a valid phone number (10-15 digits)" style="margin: 10px 60px 10px;" required><br><br>
+              
+                  <label>City:</label><br>
+                  <input type="text" name="city" style="margin: 10px 60px 10px;" required><br><br>
+              
+                  <label>Field:</label><br>
+                  <select name="field" style="margin: 10px 60px 10px;" required>
+                      <option value="Electrician">Electrician</option>
+                      <option value="Plumber">Plumber</option>
+                      <option value="Mechanic">Mechanic</option>
+                      <option value="Driver">Driver</option>
+                      <option value="Cook">Cook</option>
+                      <option value="Carpenter">Carpenter</option>
+                  </select><br><br>
+              
+                  <label>Experience (in years):</label><br>
+                  <input type="number" name="experience" min="0" style="margin: 10px 60px 10px;" required><br><br>
+              
+                  <label>Fees (Default: ₹500):</label><br>
+                  <input type="number" name="fees" min="0" value="500" step="0.01" style="margin: 10px 60px 10px;" required><br><br>
+              
+                  <label>Password:</label><br>
+                  <input type="password" name="password" style="margin: 10px 60px 10px;" required><br><br>
+              
+                  <button type="submit" class="button" style="margin-left: 30%; background-color: rgb(93, 5, 169); color: white; padding: 10px 20px; border: none; border-radius: 5px;">
+                      Submit
+                  </button>
+              </form>
+              
+              </div>
+             
+   </body>
+</html>
+
+
+
+
+
+
+

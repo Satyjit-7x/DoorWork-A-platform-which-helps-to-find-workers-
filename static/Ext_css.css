@@ -1,0 +1,206 @@
+.center
+{
+   margin-left: 33%;
+   margin-top : 240px;
+   width : 50%;
+   padding : 100;
+}
+
+.genbox  /* GENBOX IS A CLASS WHICH IS GENERAL BOX ALLOWS TO KEEP THINGS IN PERTICULAR BOX*/
+{
+   background-color: #2f0a6b;
+   margin-top: 0px;
+   height : 70px;
+}
+
+.topnav
+{
+   padding : 0% 0% 0%;
+   background-color: #2f0a6b;
+   font-family: Georgia, 'Times New Roman', Times, serif;
+   margin-top: 0px;
+   height : 70px;
+}
+
+.topnav img
+{
+   float: left;
+}
+
+.topnav a /* Here a refer to anchor elements means <a href...*/
+{
+  float : left;
+ display: block;
+ color:white;
+ text-align: center;
+ padding: 25px 16px;
+ align-items: center;
+
+}
+
+
+.active
+{
+     text-shadow: 5px 5px 5px #ff8800;
+
+}
+
+
+.box
+{
+  /* background-color: rgb(255, 255, 255);*/
+   background-color: #2f0a6b;
+   border-radius: 20px;
+   padding: 10px 10px 10px;
+   margin: 20px 20px 20px;
+   color: white;
+   width: 50%;
+ /* box-shadow: 10px 10px 10px grey; */
+
+ box-shadow: 10px 10px 10px rgb(0, 0, 0);
+
+
+}
+
+
+
+
+.button
+{
+   font-size: large ;
+   font-family: Georgia, 'Times New Roman', Times, serif;
+   height: 40px;
+   width: 120px;
+   border-radius: 10px;
+   background-color:  #2f0a6b ;
+   color: #e4ddf0;
+}
+
+
+.catbox
+{
+    background-color: white;
+    width:25%;
+    height: 200px;
+    margin: 10px 10px 10px;
+    padding: 10px 10px 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 10px 10px 10px grey;
+}
+
+
+.row
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    box-shadow: #000000;
+}
+
+
+/*VISMAY CSS*/
+
+.worker-card {
+   background-color: white;
+   width: 30%;
+   margin: 15px;
+   padding: 20px;
+   border-radius: 10px;
+   text-align: center;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.worker-card img {
+   width: 100px;
+   height: 100px;
+   border-radius: 50%;
+   margin-bottom: 10px;
+}
+
+.worker-card h3 {
+   margin: 10px 0;
+   color: #2f0a6b;
+}
+
+.worker-card p {
+   margin: 5px 0;
+   color: #666;
+}
+
+.worker-card button {
+   margin-top: 10px;
+   padding: 10px 15px;
+   border: none;
+   border-radius: 5px;
+   background-color: #2f0a6b;
+   color: white;
+   font-size: 14px;
+   cursor: pointer;
+}
+
+.worker-card button:hover {
+   background-color: #00bcd4;
+}
+
+.worker-container {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   margin: 20px auto;
+   width: 90%;
+}
+
+/* The cart container: Positioned at the bottom of the viewport */
+.cart-block {
+position: fixed; 
+bottom: 0; 
+left: 0; 
+width: 100%; 
+max-width: 200px; 
+background-color: white; 
+border-top: 3px solid #2f0a6b; 
+padding: 15px; 
+box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1); 
+border-radius: 10px 10px 0 0; 
+z-index: 1000; 
+}
+
+/* Title of the cart */
+.cart-block h2 {
+font-size: 18px; /* Sets the font size of the title */
+color: #2f0a6b; /* Makes the title color match the site's theme */
+margin: 0 0 10px; /* Adds spacing below the title */
+text-align: center; /* Centers the title text */
+}
+
+/* List of selected workers */
+.cart-block ul {
+list-style: none; 
+padding: 0;
+margin: 0; 
+max-height: 120px; /* Limits the height of the list to prevent overflow */
+overflow-y: auto; /* Adds vertical scrolling if the list exceeds the max height */
+}
+
+/* Individual worker items in the list */
+.cart-block li {
+margin: 5px 0; 
+font-size: 14px; 
+color: #666; 
+}
+
+/* Total count of workers */
+.cart-block p {
+font-size: 14px; 
+font-weight: bold; 
+text-align: center; 
+margin: 10px 0 0; 
+color: #333; 
+}
+
+
+
+

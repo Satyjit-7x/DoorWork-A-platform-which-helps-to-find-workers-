@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Category</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Ext_css.css' %}">   
+</head>
+<body style="background-color: #e4ddf0;">
+
+    <!-- Navigation Bar -->
+    <div class="topnav">
+        <img src="{% static 'Photos/DOORWORK.jpg' %}" width="230px" height="70px">
+
+        <a href="{% url 'category' %}">
+            <label>Back</label>
+            <img src="{% static 'Photos/BACK.jpeg' %}" style="height: 20px; width: 20px; border-radius: 10px;" title="Back">
+        </a>
+
+        <a href="{% url 'feedback' %}">FeedBack</a>
+        <a href="{% url 'cnt' %}">Contact Us</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" style="float: right;">Logout</a>
+        {% else %}
+            <a href="{% url 'register' %}" style="float: right;">Sign Up</a>
+            <a href="{% url 'login' %}" style="float: right;">Login</a>
+        {% endif %}
+    </div>
+
+    <!-- Worker Boxes -->
+    <div class="worker-container">
+        <h2 style="text-align: center; color: rgb(89, 11, 233);">Available {{ category }}</h2>
+
+        <div class="worker-container">
+            {% for worker in workers %}
+                <div class="worker-card">
+                    <h3>{{ worker.user.username }}</h3>
+                    <p>Field: {{ worker.field }}</p>
+                    <p>Experience: {{ worker.experience }} Years</p>
+                    <p>Rating: {{ worker.rating }}</p>
+                    <p>Service Done: {{ worker.service_count }}</p>
+                    <p>City: {{ worker.city }}</p>
+                    <p>Fees: {{ worker.fees }} ₹</p>
+
+                    <form id="appoint_form" action="{% url 'request_worker' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" id="worker_id" name="worker_id">
+                        <button type="button" onclick="appointWorker('{{ worker.user.id }}')">Appoint</button>
+                    </form>
+
+                </div>
+            {% empty %}
+                <p style="text-align: center;">No workers available in this category.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+   <script>
+    function appointWorker(workerId) {
+        var isAuthenticated = "{{ user.is_authenticated }}";
+        var isCustomer = "{{ user.customer|default_if_none:'' }}";
+
+        if (!isAuthenticated || isAuthenticated === "False") {
+            alert("You must log in to appoint a worker.");
+            window.location.href = "{% url 'login' %}";
+            return;
+        }
+
+        if (isCustomer === "None") {
+            alert("Only customers can appoint a worker.");
+            return;
+        }
+
+        document.getElementById("worker_id").value = workerId;
+
+        document.getElementById("appoint_form").submit();
+    }
+</script>
+</body>
+</html>

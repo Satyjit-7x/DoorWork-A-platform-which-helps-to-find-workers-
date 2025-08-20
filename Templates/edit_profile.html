@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Ext_css.css' %}">
+    <style>
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            width: 40%;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 55%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body style="background-color: #e4ddf0;">
+
+    <div class="topnav"  > <!--This division is for navbar-->
+         
+        <img src = "{% static 'Photos/DOORWORK.jpg' %}" width="230px" height="70px">
+        <a href="{% url 'home' %}"  >Home </a>
+          <a href="{% url 'category' %}">Category</a>
+          <a href="{% url 'feedback' %}">FeedBack</a>
+          <a href="{% url 'cnt' %}" >Contact Us</a>
+          {% if user.is_authenticated %}
+  
+          <a href="{% url 'profile' %}" style="float: right; margin-top:-0.7%">
+              <div style="display: flex; align-items: center; gap: 10px; margin-right: 20px;">
+                  <div style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid white; box-shadow: 2px 2px 10px rgba(0,0,0,0.1);">
+                      <img src="
+                      {% if user.customer.profile_picture %}
+                          {{ user.customer.profile_picture.url }}
+                      {% else %}
+                          {% static 'Photos/profile_default.webp' %}
+                      {% endif %}" 
+                      alt="Profile"
+                      style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                  </div>
+              </div>
+          </a>
+   
+          <a href="{% url 'logout' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+              Logout
+          </a>
+          
+          {% else %}
+        
+          
+          <a href="{% url 'register' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+              Sign Up
+          </a>
+          <a href="{% url 'login' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+              Login
+          </a>
+          {% endif %}
+       </div>
+             </div>
+             
+  
+          </div>
+
+    <div class="center">
+        <div class="box">
+            <h1 style="text-align: center; text-decoration: underline;">Edit Profile</h1>
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- Customer Profile Editing -->
+                {% if user.customer %}
+                <div class="form-group">
+                    <label>Phone Number:</label>
+                    <input type="text" name="phone_number" value="{{ user.customer.phone_number }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>City:</label>
+                    <input type="text" name="city" value="{{ user.customer.city }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Address:</label>
+                    <input type="text" name="address" value="{{ user.customer.address }}" required>
+                </div>
+                {% endif %}
+
+                <!-- Worker Profile Editing -->
+                {% if user.worker %}
+                <div class="form-group">
+                    <label>Phone Number:</label>
+                    <input type="text" name="phone_number" value="{{ user.worker.phone_number }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>City:</label>
+                    <input type="text" name="city" value="{{ user.worker.city }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Field:</label>
+                    <input type="text" name="field" value="{{ user.worker.field }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience (years):</label>
+                    <input type="number" name="experience" value="{{ user.worker.experience }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fees (₹):</label>
+                    <input type="number" step="0.01" name="fees" value="{{ user.worker.fees }}" required>
+                </div>
+                {% endif %}
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="submit" class="button" style="background-color: green;">Save</button>
+                    &nbsp;&nbsp;
+                    <a href="{% url 'profile' %}">
+                        <button type="button" class="button" style="background-color: blue;">Cancel</button>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

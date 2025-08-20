@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+   <head>
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       {% load static %}
+       <link rel="stylesheet" href="{% static 'Ext_css.css' %}">
+       <title>Home Page
+       </title>
+       <script>
+
+
+             
+       </script>
+   </head>
+   <body style="background-color: #e4ddf0;">
+     
+       <div class="topnav"  > <!--This division is for navbar-->
+        {% load static %}
+    <img src = "{% static 'Photos/DOORWORK.jpg' %}" width="230px" height="70px">
+
+
+
+
+       <a href="{% url 'home' %}" class="active" >Home </a>
+       <a href="{% url 'category' %}">Category</a>
+       <a href="{% url 'feedback' %}">FeedBack</a>
+       <a href="{% url 'cnt' %}">Contact Us</a>
+
+
+
+       {% if user.is_authenticated %}
+
+       <a href="{% url 'profile' %}" style="float: right; margin-top:-0.7%">
+           <div style="display: flex; align-items: center; gap: 10px; margin-right: 20px;">
+               <div style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid white; box-shadow: 2px 2px 10px rgba(0,0,0,0.1);">
+                   <img src="
+                   {% if user.customer.profile_picture %}
+                       {{ user.customer.profile_picture.url }}
+                   {% else %}
+                       {% static 'Photos/profile_default.webp' %}
+                   {% endif %}" 
+                   alt="Profile"
+                   style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+               </div>
+           </div>
+       </a>
+
+       <a href="{% url 'logout' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+           Logout
+       </a>
+       
+       {% else %}
+     
+       
+       <a href="{% url 'register' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+           Sign Up
+       </a>
+       <a href="{% url 'login' %}" style="float: right; font-family: Georgia, 'Times New Roman', Times, serif; margin-right: 10px;">
+           Login
+       </a>
+       {% endif %}
+
+
+
+
+       </div>
+       
+       
+
+
+
+
+       <div class="center">
+       <h1 style="font-size: 60px; font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: bold;"> Skills speak louder <br>&nbsp&nbsp&nbsp &nbsp &nbspthan words...</h1>
+       <h5 style=" color: grey; font-family: 'Times New Roman', Times, serif;" >Take any type of service at your doorstep in simple clicks with better experience<br> Join us as a service provider to step up in this digital world</h5>
+    
+       {% if user.is_authenticated %}
+       <a href="{% url 'profile' %}">
+           <button type="button" class="button" style="margin-left: 100px;"> Profile </button>
+       </a>
+       &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp;
+       <a href="{% url 'logout' %}">
+           <button type="button" class="button"> Logout </button>
+       </a>
+   {% else %}
+       <a href="{% url 'login' %}">
+           <button type="button" class="button" style="margin-left: 100px;"> Login </button>
+       </a>
+       &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp;
+       <a href="{% url 'register' %}">
+           <button type="button" class="button"> Sign Up </button>
+       </a>
+   {% endif %}
+   
+   </div>
+
+
+
+
+   </body>
+</html>
+
+
